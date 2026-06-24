@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#dfe9f3,#ffffff);
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+    color:#444;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:2px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#4a90e2;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:4px;
+}
+
+.success{
+    color:green;
+    font-size:13px;
+    margin-top:4px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#4a90e2;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#357abd;
+}
+
+#formMessage{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form id="registerForm">
+
+        <div class="input-group">
+            <label>Name</label>
+            <input type="text" id="name">
+            <div id="nameMsg"></div>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="text" id="email">
+            <div id="emailMsg"></div>
+        </div>
+
+        <div class="input-group">
+            <label>Phone</label>
+            <input type="text" id="phone">
+            <div id="phoneMsg"></div>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password">
+            <div id="passwordMsg"></div>
+        </div>
+
+        <button type="submit">Register</button>
+
+        <div id="formMessage"></div>
+
+    </form>
+</div>
+
+<script>
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const passwordInput = document.getElementById("password");
+
+function validateName(){
+    let regex = /^[A-Za-z ]{3,30}$/;
+
+    if(regex.test(nameInput.value)){
+        document.getElementById("nameMsg").innerHTML =
+        "<span class='success'>✓ Valid Name</span>";
+        return true;
+    }
+    else{
+        document.getElementById("nameMsg").innerHTML =
+        "<span class='error'>Name must contain only letters (3-30 characters)</span>";
+        return false;
+    }
+}
+
+function validateEmail(){
+    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(regex.test(emailInput.value)){
+        document.getElementById("emailMsg").innerHTML =
+        "<span class='success'>✓ Valid Email</span>";
+        return true;
+    }
+    else{
+        document.getElementById("emailMsg").innerHTML =
+        "<span class='error'>Enter a valid email address</span>";
+        return false;
+    }
+}
+
+function validatePhone(){
+    let regex = /^[0-9]{10}$/;
+
+    if(regex.test(phoneInput.value)){
+        document.getElementById("phoneMsg").innerHTML =
+        "<span class='success'>✓ Valid Phone Number</span>";
+        return true;
+    }
+    else{
+        document.getElementById("phoneMsg").innerHTML =
+        "<span class='error'>Phone number must contain 10 digits</span>";
+        return false;
+    }
+}
+
+function validatePassword(){
+    let regex = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/;
+
+    if(regex.test(passwordInput.value)){
+        document.getElementById("passwordMsg").innerHTML =
+        "<span class='success'>✓ Strong Password</span>";
+        return true;
+    }
+    else{
+        document.getElementById("passwordMsg").innerHTML =
+        "<span class='error'>Minimum 6 characters with letters and numbers</span>";
+        return false;
+    }
+}
+
+nameInput.addEventListener("keyup", validateName);
+emailInput.addEventListener("keyup", validateEmail);
+phoneInput.addEventListener("keyup", validatePhone);
+passwordInput.addEventListener("keyup", validatePassword);
+
+document.getElementById("registerForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let valid =
+        validateName() &&
+        validateEmail() &&
+        validatePhone() &&
+        validatePassword();
+
+    if(valid){
+        document.getElementById("formMessage").innerHTML =
+        "<span class='success'>🎉 Registration Successful!</span>";
+    }
+    else{
+        document.getElementById("formMessage").innerHTML =
+        "<span class='error'>Please correct the errors above.</span>";
+    }
+});
+
+</script>
+
+</body>
+</html>
